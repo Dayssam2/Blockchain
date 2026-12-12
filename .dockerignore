@@ -1,0 +1,4 @@
+keys/*_private.pem
+data/
+__pycache__/
+log_*.txt

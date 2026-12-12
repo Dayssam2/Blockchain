@@ -1,0 +1,59 @@
+# Blueprint Render : 5 nœuds = 5 services web indépendants.
+# 1) Remplacez "clinique-dayssam-benkadida" par un préfixe unique (partout, y compris dans PEER_URLS).
+# 2) Render > New > Blueprint > choisir le dépôt GitHub.
+# 3) Pour chaque service, collez PRIVATE_KEY_B64 (sortie de: python export_keys.py).
+x-common: &common
+  type: web
+  runtime: docker
+  plan: free
+services:
+  - <<: *common
+    name: clinique-dayssam-benkadida-medecin
+    envVars:
+      - {key: NODE, value: medecin}
+      - {key: BIND_HOST, value: 0.0.0.0}
+      - {key: NET_TIMEOUT, value: "8"}
+      - {key: SYNC_INTERVAL, value: "10"}
+      - {key: PRIVATE_KEY_B64, sync: false}
+      - key: PEER_URLS
+        value: medecin=https://clinique-dayssam-benkadida-medecin.onrender.com,patient1=https://clinique-dayssam-benkadida-patient1.onrender.com,patient2=https://clinique-dayssam-benkadida-patient2.onrender.com,admin=https://clinique-dayssam-benkadida-admin.onrender.com,directeur=https://clinique-dayssam-benkadida-directeur.onrender.com
+  - <<: *common
+    name: clinique-dayssam-benkadida-patient1
+    envVars:
+      - {key: NODE, value: patient1}
+      - {key: BIND_HOST, value: 0.0.0.0}
+      - {key: NET_TIMEOUT, value: "8"}
+      - {key: SYNC_INTERVAL, value: "10"}
+      - {key: PRIVATE_KEY_B64, sync: false}
+      - key: PEER_URLS
+        value: medecin=https://clinique-dayssam-benkadida-medecin.onrender.com,patient1=https://clinique-dayssam-benkadida-patient1.onrender.com,patient2=https://clinique-dayssam-benkadida-patient2.onrender.com,admin=https://clinique-dayssam-benkadida-admin.onrender.com,directeur=https://clinique-dayssam-benkadida-directeur.onrender.com
+  - <<: *common
+    name: clinique-dayssam-benkadida-patient2
+    envVars:
+      - {key: NODE, value: patient2}
+      - {key: BIND_HOST, value: 0.0.0.0}
+      - {key: NET_TIMEOUT, value: "8"}
+      - {key: SYNC_INTERVAL, value: "10"}
+      - {key: PRIVATE_KEY_B64, sync: false}
+      - key: PEER_URLS
+        value: medecin=https://clinique-dayssam-benkadida-medecin.onrender.com,patient1=https://clinique-dayssam-benkadida-patient1.onrender.com,patient2=https://clinique-dayssam-benkadida-patient2.onrender.com,admin=https://clinique-dayssam-benkadida-admin.onrender.com,directeur=https://clinique-dayssam-benkadida-directeur.onrender.com
+  - <<: *common
+    name: clinique-dayssam-benkadida-admin
+    envVars:
+      - {key: NODE, value: admin}
+      - {key: BIND_HOST, value: 0.0.0.0}
+      - {key: NET_TIMEOUT, value: "8"}
+      - {key: SYNC_INTERVAL, value: "10"}
+      - {key: PRIVATE_KEY_B64, sync: false}
+      - key: PEER_URLS
+        value: medecin=https://clinique-dayssam-benkadida-medecin.onrender.com,patient1=https://clinique-dayssam-benkadida-patient1.onrender.com,patient2=https://clinique-dayssam-benkadida-patient2.onrender.com,admin=https://clinique-dayssam-benkadida-admin.onrender.com,directeur=https://clinique-dayssam-benkadida-directeur.onrender.com
+  - <<: *common
+    name: clinique-dayssam-benkadida-directeur
+    envVars:
+      - {key: NODE, value: directeur}
+      - {key: BIND_HOST, value: 0.0.0.0}
+      - {key: NET_TIMEOUT, value: "8"}
+      - {key: SYNC_INTERVAL, value: "10"}
+      - {key: PRIVATE_KEY_B64, sync: false}
+      - key: PEER_URLS
+        value: medecin=https://clinique-dayssam-benkadida-medecin.onrender.com,patient1=https://clinique-dayssam-benkadida-patient1.onrender.com,patient2=https://clinique-dayssam-benkadida-patient2.onrender.com,admin=https://clinique-dayssam-benkadida-admin.onrender.com,directeur=https://clinique-dayssam-benkadida-directeur.onrender.com
